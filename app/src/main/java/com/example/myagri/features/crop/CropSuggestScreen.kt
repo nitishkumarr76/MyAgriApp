@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.myagri.R
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myagri.components.PrimaryButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,22 +29,11 @@ fun CropRecommendationScreen(
     innerNavController: NavController,
     viewModel: CropViewModel = viewModel()
 ) {
-
     val state = viewModel.uiState
 
-    val soilTypes = listOf(
-        "Loamy Soil", "Sandy Soil", "Clay Soil"
-    )
-
-    val seasons = listOf(
-        "Kharif", "Rabi", "Zaid"
-    )
-
-    val locations = listOf(
-        "Punjab, India",
-        "Haryana, India",
-        "UP, India"
-    )
+    val soilTypes = listOf("Loamy Soil", "Sandy Soil", "Clay Soil")
+    val seasons = listOf("Kharif", "Rabi", "Zaid")
+    val locations = listOf("Punjab, India", "Haryana, India", "UP, India")
 
     var soilExpanded by remember { mutableStateOf(false) }
     var seasonExpanded by remember { mutableStateOf(false) }
@@ -151,16 +141,12 @@ fun CropRecommendationScreen(
 
                         Spacer(Modifier.height(20.dp))
 
-                        Button(
+                        PrimaryButton(
+                            text = "Get Suggestion",
                             onClick = {
                                 viewModel.getSuggestion()
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(50.dp)
-                        ) {
-                            Text("Get Suggestion")
-                        }
+                            }
+                        )
 
                         state.error?.let {
                             Spacer(Modifier.height(8.dp))

@@ -35,6 +35,7 @@ import androidx.core.content.FileProvider
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.example.myagri.R
+import com.example.myagri.components.PrimaryButton
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -219,16 +220,12 @@ fun DiseaseDetectionScreen(innerNavController: NavController) {
             Spacer(modifier = Modifier.height(20.dp))
 
             // Result Button
-            Button(
+            PrimaryButton(
+                text = "See result",
                 onClick = {
                     innerNavController.navigate("result")
-                },
-                modifier = Modifier.fillMaxWidth().height(50.dp)
-            ) {
-                Text("See Result",
-                    fontSize = 16.sp
-                )
-            }
+                }
+            )
 
             Spacer(modifier = Modifier.height(20.dp))
 

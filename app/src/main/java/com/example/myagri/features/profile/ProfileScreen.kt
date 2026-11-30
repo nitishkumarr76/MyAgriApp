@@ -27,11 +27,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.myagri.R
+import com.example.myagri.components.PrimaryButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen(innerNavController: NavController,
-                  rootNavController: NavController) {
+fun ProfileScreen(
+    innerNavController: NavController,
+    rootNavController: NavController
+) {
 
     val context = LocalContext.current
     val authViewModel = remember { AuthViewModel() }
@@ -140,24 +143,18 @@ fun ProfileScreen(innerNavController: NavController,
 
             Spacer(modifier = Modifier.weight(1f))
 
-            Button(
+            PrimaryButton(
+                text = "Logout",
                 onClick = {
-                    authViewModel.logout(context) {
-                        rootNavController.navigate("welcome") {
+                    authViewModel.logout(context){
+                        rootNavController.navigate("welcome")
+                        {
                             popUpTo(0)
                             launchSingleTop = true
                         }
                     }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-            ) {
-                Text(
-                    text = "Logout",
-                    fontSize = 16.sp
-                )
-            }
+                }
+            )
         }
     }
 }
@@ -166,7 +163,8 @@ fun ProfileScreen(innerNavController: NavController,
 fun ProfileItem(
     title: String,
     icon: ImageVector,
-    trailing: String? = null
+    trailing: String? = null,
+    onClick: () -> Unit = {}
 ) {
     Row(
         modifier = Modifier

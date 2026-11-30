@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.myagri.components.PrimaryButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -134,14 +135,10 @@ fun MarketPriceScreen(innerNavController: NavController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             // Button
-            Button(
-                onClick = { },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-            ) {
-                Text("View Full Report")
-            }
+            PrimaryButton(
+                text = "View Full Report",
+                onClick = {}
+            )
         }
     }
 }

@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.*
 import androidx.navigation.NavController
 import com.example.myagri.R
 import kotlinx.coroutines.delay
+import com.example.myagri.components.PrimaryButton
 
 @Composable
 fun OtpVerificationScreen(
@@ -162,20 +163,24 @@ fun OtpVerificationScreen(
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            Button(
+
+            PrimaryButton(
+                text = if (loading) "Verifying..." else "Verify & Login",
                 onClick = {
                     val otp = otpValues.joinToString("")
 
                     if (otp.length == 6 && !loading) {
-
                         loading = true
 
                         viewModel.verifyOtp(
                             otp = otp,
                             onSuccess = {
                                 loading = false
+
                                 navController.navigate("main") {
-                                    popUpTo("phone") { inclusive = true }
+                                    popUpTo("phone") {
+                                        inclusive = true
+                                    }
                                 }
                             },
                             onError = {
@@ -185,16 +190,9 @@ fun OtpVerificationScreen(
                         )
                     }
                 },
-                enabled = !loading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-            ) {
-                Text(
-                    text = if (loading) "Verifying..." else "Verify & Login",
-                    fontSize = 16.sp
-                )
-            }
+                enabled = otpValues.all { it.isNotEmpty() } && !loading,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }

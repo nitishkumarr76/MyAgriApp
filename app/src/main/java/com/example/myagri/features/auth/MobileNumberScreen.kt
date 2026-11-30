@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.myagri.R
+import com.example.myagri.components.PrimaryButton
 
 @Composable
 fun MobileNumberScreen(
@@ -84,7 +85,7 @@ fun MobileNumberScreen(
             ) {
 
                 Text("+91", fontWeight = FontWeight.Bold)
-                
+
                 TextField(
                     value = phoneNumber,
                     onValueChange = {
@@ -112,11 +113,12 @@ fun MobileNumberScreen(
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            Button(
+            PrimaryButton(
+                text = if (loading) "Sending..." else "Send OTP",
                 onClick = {
                     if (phoneNumber.length == 10 && !loading) {
-
                         loading = true
+
                         val fullPhone = "+91$phoneNumber"
 
                         viewModel.sendOtp(
@@ -133,16 +135,9 @@ fun MobileNumberScreen(
                         )
                     }
                 },
-                enabled = !loading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-            ) {
-                Text(
-                    text = if (loading) "Sending..." else "Send OTP",
-                    fontSize = 16.sp
-                )
-            }
+                enabled = phoneNumber.length == 10 && !loading,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
